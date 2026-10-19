@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "actioncap"
+version = "0.1.0"
+description = "Robot action logs as free supervision for motion captioning"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyarrow>=14",
+    "av>=12",
+    "pillow>=9.1",
+    "torch>=2.4",
+    "transformers>=4.57",
+    "peft>=0.11",
+    "accelerate>=0.30",
+    "huggingface_hub>=0.30",
+    "aiohttp>=3.9",
+    "google-genai>=1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["actioncap*"]

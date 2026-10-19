@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# downloads, outputs and caches under data/
+data/droid/
+data/fastumi/
+data/robofine/
+data/derived/
+data/runs/
+data/envs/
+data/cache/
+*.safetensors
+*.pt
+
+# secrets
+*.env
+.env*
