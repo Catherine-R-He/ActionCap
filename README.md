@@ -20,9 +20,15 @@ python data/download.py droid fastumi robofine
 ```
 
 ### Train
-Start from [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct). The recipe is LoRA on three cameras with 16 frames, two epochs, captions mixed with questions at a ratio of 0.25, and an effective batch of 24 on eight GPUs. See [`train/README.md`](train/README.md) for other models.
+Start from [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct). The recipe is LoRA on three cameras with 16 frames, two epochs, captions mixed with questions at a ratio of 0.25, and an effective batch of 24 on eight GPUs. See [`train/README.md`](train/README.md) for batch and memory options.
 ```Shell
 OUTPUT=data/runs/actioncap-4b train/train.sh
+```
+The same recipe trains the other models in the paper. Qwen3.5 needs `--lora-targets language_linears`, since most of its layers use linear attention.
+```Shell
+MODEL=Qwen/Qwen3-VL-8B-Instruct OUTPUT=data/runs/actioncap-8b train/train.sh
+MODEL=Qwen/Qwen3.5-4B EXTRA="--lora-targets language_linears" OUTPUT=data/runs/actioncap-q35-4b train/train.sh
+MODEL=Qwen/Qwen3.5-9B EXTRA="--lora-targets language_linears" OUTPUT=data/runs/actioncap-q35-9b train/train.sh
 ```
 To build the captions and questions from the action logs yourself, see [`annotate/README.md`](annotate/README.md).
 
