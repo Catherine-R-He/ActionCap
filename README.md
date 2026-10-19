@@ -1,11 +1,5 @@
 # ActionCap: Robot Action Logs as Free Supervision for Motion Captioning
-
-Generic video captioners say little about how a robot arm moves: how far the
-gripper travels, in which direction, and when it closes. Teleoperated robot
-datasets already log this motion at every frame. ActionCap turns those logs into
-dense captions and log-verified questions, fine-tunes a video-language model on
-them with video as the only input, and blends the update back into the base
-weights. ActionCap-Bench scores a caption against the action log.
+> Authors: Ruozhen He, Qihua Dong, Nisarg A. Shah, Vicente Ordonez
 
 ### Requirements
 Training and the video evaluations use the main environment. The caption-track
@@ -40,8 +34,9 @@ RUN=data/runs/actioncap-4b ALPHA=0.75 eval/eval.sh
 
 ### BibTex
 ```Shell
-@article{actioncap2026,
+@article{he2026actioncap,
   title={ActionCap: Robot Action Logs as Free Supervision for Motion Captioning},
+  author={He, Ruozhen and Dong, Qihua and Shah, Nisarg A and Ordonez, Vicente},
   year={2026}
 }
 ```
