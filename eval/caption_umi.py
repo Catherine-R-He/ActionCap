@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 from actioncap.data import LeRobotDataset
-from actioncap.data.compose import EpisodeAnnotation, MotionPoint
+from actioncap.data.compose import MotionPoint
 from actioncap.data.specs import SPECS
 from actioncap.train.dataset import sample_frame_indices
 
@@ -137,7 +137,6 @@ def main() -> int:
 
     if a.mode == "finetuned":
         import torch
-        from peft import PeftModel
 
         from actioncap.train.collate import QwenVLCollator, build_messages
         from actioncap.train.config import TrainConfig

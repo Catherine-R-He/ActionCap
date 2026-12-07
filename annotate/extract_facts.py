@@ -59,7 +59,6 @@ def _file_records(args) -> list[str]:
     uq = np.unique(ei)
     starts = np.searchsorted(ei, uq, side="left").tolist() + [len(ei)]
 
-    tasks: dict[int, str] = {}
     out: list[str] = []
     for k, (a, b) in enumerate(zip(starts[:-1], starts[1:])):
         if limit is not None and len(out) >= limit:

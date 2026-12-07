@@ -672,8 +672,6 @@ def load_processor(cfg: TrainConfig):
 
 def load_model(cfg: TrainConfig):
     """Load Qwen3-VL, freeze what the config says to freeze, attach LoRA + head."""
-    import transformers
-
     dtype = torch.bfloat16 if cfg.bf16 else torch.float32
     model_cls = resolve_model_class(cfg.model_id)
     base = model_cls.from_pretrained(

@@ -230,7 +230,6 @@ def main() -> int:
                                 dtype=torch.bfloat16,
                                 attn_implementation=cfg.attn_implementation)
     if not a.no_adapter and not full_ft:
-        from peft import PeftModel
         from actioncap.train.modeling import merge_adapter
         model = merge_adapter(model, run, a.lora_scale)
     model.to(a.device).eval()

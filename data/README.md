@@ -5,7 +5,7 @@ data/
   bench/teleop.jsonl.gz       ActionCap-Bench, teleoperated split, 69,196 items
   bench/umi.jsonl.gz          ActionCap-Bench, UMI split, 83,243 items
   test/umi_episodes.jsonl.gz  motion facts of the 1,000 FastUMI test episodes
-  train/captions.jsonl.gz     training captions, 73,405 DROID episodes
+  train/captions.jsonl.gz     composed captions, 73,405 DROID episodes
   train/questions.jsonl.gz    training questions, 222,734
   download.py                 DROID, FastUMI and RoboFine-Bench
   fastumi_files.sha256        checksums of the FastUMI files used
@@ -60,6 +60,10 @@ There are 20 question types. From the log: `axis`, `magnitude`, `rotation`,
 captions are composed from the log's motion facts and the annotator's labels.
 `caption` states distances and angles in numbers and `caption_qualitative` in
 words. Training uses the qualitative one.
+
+The file also covers 1,057 of the held-out episodes, ids 73528 and up.
+`--val-episodes 1076` keeps them out of training, and the DROID evaluation
+reads them to know which test episodes to caption.
 
 ```json
 {"episode_index": 0, "instruction": "Pick up the blue ring from the table and put it in the wooden tray",

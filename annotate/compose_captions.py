@@ -36,7 +36,7 @@ from pathlib import Path
 
 from actioncap.data import LeRobotDataset
 from actioncap.data.compose import MotionPoint
-from actioncap.data.invariant import Channels, derive
+from actioncap.data.invariant import derive
 from actioncap.data.specs import SPECS
 from actioncap.teacher.ground import GroundLabel
 from actioncap.teacher.render import compose_grounded

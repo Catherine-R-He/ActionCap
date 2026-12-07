@@ -43,7 +43,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from ..data.compose import MotionPoint
-from ..data.invariant import RISE_MIN_CM, Channels
+from ..data.invariant import Channels
 
 #: The judge may always say it could not find the fact. This is not a wrong
 #: answer, it is an omission, and the two are reported separately.
@@ -632,8 +632,6 @@ def generate(points: list[MotionPoint], channels: list[Channels],
                     ["it closes", "it opens",
                      "it stays open the whole time" if held
                      else "it stays closed the whole time"], e.idx[0])
-        return_out = None
-        out_len = len(out)
 
         # --- localisation ------------------------------------------------------
         gtimes = [t for t in (_attempt_span(points, g, fps) for g in grasps)

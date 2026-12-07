@@ -21,7 +21,8 @@ cat data/derived/ground/shard-*.jsonl > data/derived/ground/all.jsonl
 
 # or send the same requests to an OpenAI-compatible server
 python annotate/label.py --base-url http://localhost:8000/v1 --model <served-model> \
-    --out data/derived/ground/all.jsonl
+    --out data/derived/ground/http
+cp data/derived/ground/http/ground.jsonl data/derived/ground/all.jsonl
 ```
 The paper's training labels come from Qwen3.8-Flash-Next served this way.
 

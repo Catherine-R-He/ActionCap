@@ -228,9 +228,6 @@ def generate(points, channels, labels, fps: float, rng: random.Random, *,
     out: list[TrainQ] = []
     pools = pools or {}
     objs = [e.obj for e in evs if e.obj]
-    # This episode's own objects first, then the corpus, so a distractor is a
-    # thing that could plausibly be here before it is a thing from anywhere.
-    pool_obj = list(dict.fromkeys((scene_objects or []) + objs + pools.get("object", [])))
 
     per_cap: collections.Counter = collections.Counter()
 

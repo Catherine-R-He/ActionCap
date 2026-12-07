@@ -690,15 +690,15 @@ def run(args, loader):
         ids = [int(r["episode_index"]) for r in records]
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate source episodes")
-        repo = Path(__file__).resolve().parents[3]
+        repo = Path(__file__).resolve().parents[2]
         sources = [
             Path(__file__),
             repo / "annotate/label.py",
             repo / "annotate/compose_captions.py",
             Path(__file__).with_name("ground.py"),
             Path(__file__).with_name("render.py"),
-            repo / "src/actioncap/data/invariant.py",
-            repo / "src/actioncap/data/lerobot.py",
+            repo / "actioncap/data/invariant.py",
+            repo / "actioncap/data/lerobot.py",
         ]
         config = {
             "args": {k: v for k, v in vars(args).items() if k != "accept_code_update"},
@@ -706,7 +706,7 @@ def run(args, loader):
                 Path(args.annotations).read_bytes()
             ).hexdigest(),
             "code_commit": subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], text=True
+                ["git", "rev-parse", "HEAD"], text=True, cwd=repo
             ).strip(),
             "source_sha256": {
                 str(p.relative_to(repo)): hashlib.sha256(p.read_bytes()).hexdigest()
