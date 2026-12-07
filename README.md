@@ -1,6 +1,10 @@
 # ActionCap: Robot Action Logs as Free Supervision for Motion Captioning
 > Authors: Ruozhen He, Qihua Dong, Nisarg A. Shah, Vicente Ordonez
 
+[\[Project Page\]](https://catherine-r-he.github.io/ActionCap/)
+
+![ActionCap overview](assets/overview.jpg)
+
 ### Requirements
 Training and the video evaluations use the main environment. The caption-track
 judges use vLLM, which pins its own torch build, so they get a second one.
